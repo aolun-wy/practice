@@ -1,0 +1,22 @@
+#Macro for laser program.
+/control/verbose 1
+#
+/detector/gun/innerSpotRadius 0 mm
+/detector/gun/spotRadius 1.5 mm
+/detector/gun/profile 0. degree
+/detector/gun/angleShift 0. degree
+#/detector/geom/shieldThick 1.25 cm
+#/detector/geom/numLayers 4
+/detector/gun/energyMin 0.5 MeV
+/detector/gun/energyMax 120.5 MeV
+/detector/gun/numPerStop 1000
+/detector/gun/setInterval 0.1 MeV
+/detector/histos/name 0_1MeVCalibMar13.root
+#
+/run/verbose 0
+#/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+/run/beamOn 1200000
+
