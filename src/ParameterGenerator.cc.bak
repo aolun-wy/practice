@@ -1,0 +1,61 @@
+/*Random generator using a ROOT histogram and ROOT's GetRandom method
+  to generate an angular distribution .
+*/
+
+#include "ParameterGenerator.hh"
+#include <string.h>
+#include <stdio.h>
+
+  //Energy:  particle (total) energy
+  //
+  ParameterGenerator::ParameterGenerator () {
+
+   //Alternate method:  Assume we have a tree containing the electron data.
+   
+   f1 = new TFile("FebPIC2.root");
+   //define tree & branch vars in .hh file.  Also tracker & numEntries.  They'll be needed in fire().
+   tree1 = (TTree*)f1->Get("Tree");
+
+  
+   tree1->SetBranchAddress("kEnergy", &kEnergy);
+   tree1->SetBranchAddress("pTime", &pTime);
+   tree1->SetBranchAddress("pAngle", &pAngle);
+   tree1->SetBranchAddress("pID", &pID);
+
+   numEntries = (Int_t)tree1->GetEntries();
+   tracker = 0;
+
+   }
+
+   ParameterGenerator::~ParameterGenerator() {
+     delete tree1;
+     f1->Close();
+   }
+
+   float* ParameterGenerator::fire(){
+   static float* fireval = new float[7];
+
+  //New method.  Shoot each particle multiple times:  cycle through tree.
+  //For now, assume all particles come in approximately parallel:  Can't use angles from source since this would take
+  //too long.
+  if(tracker < numEntries){
+    tree1->GetEntry(tracker);
+    //printf("momentum = %f", xmom());
+    float fire[3] = {kEnergy, pTime, pID};
+    for(int i = 0; i < 3; i++){
+	fireval[i] = fire[i];
+    }
+    tracker++;
+  }
+  else{
+    tracker = 0;
+    tree1->GetEntry(tracker);
+    float fire[3] = {kEnergy, pTime, pID};
+    for(int i = 0; i < 3; i++){
+	fireval[i] = fire[i];
+    }
+    tracker++;
+  }
+
+    return fireval;
+   }
