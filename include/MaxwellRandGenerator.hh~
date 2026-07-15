@@ -1,0 +1,24 @@
+
+#ifndef MaxwellRandGenerator_H
+#define MaxwellRandGenerator_H 1
+
+#include "TH1F.h"
+#include "TF1.h"
+#include <string.h>
+#include "globals.hh"
+
+class MaxwellRandGenerator {
+
+public:
+   MaxwellRandGenerator (G4double);
+   ~MaxwellRandGenerator();
+
+   G4double fire();
+
+private:
+   TF1* maxwell;
+   TH1F* h1;
+   G4double kT;
+
+};
+#endif

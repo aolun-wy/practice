@@ -1,0 +1,28 @@
+#ifndef LaserPrimaryGeneratorMessenger_h
+#define LaserPrimaryGeneratorMessenger_h 1
+
+#include "G4UImessenger.hh"
+#include "globals.hh"
+
+class LaserPrimaryGeneratorAction;
+class G4UIdirectory;
+class G4UIcmdWithADoubleAndUnit;
+
+class ExN06PrimaryGeneratorMessenger: public G4UImessenger
+{
+  public:
+    LaserPrimaryGeneratorMessenger(LaserPrimaryGeneratorAction*);
+   ~LaserPrimaryGeneratorMessenger();
+    
+    void SetNewValue(G4UIcommand*, G4String);
+    
+  private:
+    LaserPrimaryGeneratorAction* LaserAction;
+    G4UIdirectory*               gunDir; 
+    G4UIcmdWithADoubleAndUnit*   spotradCmd;
+    G4UIcmdWithADoubleAndUnit*   profileCmd;
+};
+
+
+#endif
+

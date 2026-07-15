@@ -1,0 +1,38 @@
+
+#ifndef LaserDetectorMessenger_h
+#define LaserDetectorMessenger_h 1
+
+#include "globals.hh"
+#include "G4UImessenger.hh"
+
+class LaserDetectorConstruction;
+class G4UIdirectory;
+//class G4UIcmdWithAString;
+class G4UIcmdWithADoubleAndUnit;
+
+class LaserDetectorMessenger: public G4UImessenger
+{
+  public:
+    LaserDetectorMessenger(LaserDetectorConstruction* );
+    ~LaserDetectorMessenger();
+    
+    void SetNewValue(G4UIcommand*, G4String);
+    //virtual G4String GetCurrentValue(G4UIcommand * command);
+    
+  private:
+    //void UpdateMaterialList();
+
+    LaserDetectorConstruction* LaserDetector;
+    
+    G4UIdirectory*             LaserDir;
+    G4UIcmdWithADoubleAndUnit*   targetThickCmd;
+    G4UIcmdWithADoubleAndUnit*   targetDensityCmd;
+    G4UIcmdWithADoubleAndUnit*   targetTempCmd;
+    G4UIcmdWithADoubleAndUnit*   targetSepCmd;
+    G4UIcmdWithADoubleAndUnit*  detectAngleCmd;
+    G4UIcmdWithADoubleAndUnit*  detectCoverageCmd;
+};
+
+
+#endif
+

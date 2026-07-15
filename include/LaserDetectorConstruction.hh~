@@ -1,0 +1,93 @@
+#include <string.h>
+//
+//
+
+#ifndef LaserDetectorConstruction_H
+#define LaserDetectorConstruction_H 1
+
+class G4LogicalVolume;
+class G4VPhysicalVolume;
+class LaserDetectorMessenger;
+class G4Material;
+//class LaserHistos
+
+#include "G4VUserDetectorConstruction.hh"
+#include "G4RegionStore.hh"
+#include "LaserHistos.hh"
+#include "G4EqMagElectricField.hh"
+#include "G4UniformElectricField.hh"
+#include "G4FieldManager.hh"
+#include "G4MagIntegratorStepper.hh"
+#include "G4MagIntegratorDriver.hh"
+#include "G4ChordFinder.hh"
+
+class LaserDetectorConstruction : public G4VUserDetectorConstruction
+{
+  public:
+
+    LaserDetectorConstruction(LaserHistos* his);
+    ~LaserDetectorConstruction();
+
+    G4VPhysicalVolume* Construct();
+
+  public:
+
+    void SetTargetThickness(G4double);
+    void SetTargetDensity(G4double);
+    void SetTargetTemperature(G4double);
+    void SetTargetSeparation(G4double);
+    G4double GetTargetThickness();
+    G4double GetDetectorAngle();
+    void SetDetectorAngle(G4double);
+    G4double GetDetectorCoverage();
+    void SetDetectorCoverage(G4double);
+    void SetTargetSpread(G4double);
+
+  private:
+    
+    LaserHistos* histos;
+    // Logical volumes
+    //
+    G4LogicalVolume* world_log;
+    G4LogicalVolume* target_log [2];
+    G4LogicalVolume* detector_log;
+    G4LogicalVolume* detect2_log;
+
+    // Physical volumes
+    //
+    G4VPhysicalVolume* world_phys;
+    G4VPhysicalVolume* target_phys [2];
+    G4VPhysicalVolume* detector_phys;
+    G4VPhysicalVolume* detect2_phys;
+
+    //Target Thickness
+    G4double  thickness;
+    G4double  separation;
+
+    //Target Density
+    G4double targetDensity;
+
+    //materials and such.
+    G4Material* Au;
+    G4Region* aRegion [2];
+
+    G4double coverage;
+    G4double detectAngle;
+
+    //Electric field variables.
+    G4ElectricField*        fEMfield;
+    G4EqMagElectricField*   fEquation;
+    G4MagIntegratorStepper* fStepper;
+    G4MagInt_Driver*  	    fIntgrDriver;
+    G4FieldManager*         localFieldMgr;
+    G4double                fMinStep ;
+    G4ChordFinder*          fChordFinder ;
+
+
+  private:
+
+    LaserDetectorMessenger* detectorMessenger;
+};
+
+#endif
+

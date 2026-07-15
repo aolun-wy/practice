@@ -1,0 +1,50 @@
+
+#ifndef LaserHistos_H
+#define LaserHistos_H 1
+
+#include "TH1F.h"
+#include "TFile.h"
+#include <string.h>
+#include "globals.hh"
+#include "TTree.h"
+
+class LaserHistosMessenger;
+class LaserHistos {
+
+public:
+   TString outputFileName;
+   TFile* outFile;
+
+   TTree* tree;
+   float kEnergy;
+   float pTime;
+   float pAngle;
+   //pID is +1 for positron, -1 for electron, and 0 for gamma;
+   int pID;
+
+
+   int numPosDetect;
+   int numElDetect;
+   int numGaDetect;
+   G4double detectAngle;
+   G4double coverage;
+
+   LaserHistos ();
+   ~LaserHistos();
+
+   void write();
+   void SetFileName(G4String);
+   void WriteAndReset();
+
+   void SetCoverage(G4double);
+   void SetDetectAngle(G4double);
+   void SetGeneratorAction(LaserPrimaryGeneratorAction*);
+
+   LaserPrimaryGeneratorAction* laserAction;
+
+private:
+   LaserHistosMessenger* laserHistosMessenger;
+
+
+};
+#endif
